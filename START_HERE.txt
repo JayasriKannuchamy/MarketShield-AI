@@ -1,0 +1,34 @@
+MarketShield AI | Phase 4 | Jayasri
+Extract all files. Choose A or B. Do not run both on port 8000.
+
+A. Docker Desktop (Linux containers)
+Open PowerShell in the extracted folder containing compose.yaml.
+Run
+  docker compose up -d --build --wait
+For FIRST LOGIN ONLY run
+  docker compose exec marketshield python accounts.py --reset
+Save the three passwords privately. Repeating the reset replaces ALL passwords and restores initial access.
+Open http://127.0.0.1:8000. Sign in as analyst, open Live SOC, start a replay and open an alert.
+Acknowledge, escalate, add a fictional note, resolve and download the report.
+Stop with docker compose down. Start again with docker compose up -d --wait. Keep the same volume.
+
+B. Windows without Docker (Python 3.12)
+1. Extract the complete ZIP to a writable folder. Install Python 3.12 with the Python launcher.
+2. Double-click Start_Windows.bat. The first run needs internet for FastAPI and Uvicorn.
+3. In the terminal, save the three generated passwords privately. They appear only on initial setup or reset. Keep this terminal open.
+4. Use http://127.0.0.1:8000 in Chrome or Edge. If it opens early, refresh after startup.
+5. Sign in as analyst. Click Live SOC, choose 1 second, and click Start replay.
+   Open an alert. Acknowledge it, escalate, add a fictional note and resolve.
+   Download the report. All reports lets you reopen old cases.
+   Stop replay to end the current batch early. Each start runs up to 100 events.
+   For the historical dashboard, switch to Overview. Click an event ID, choose Escalated and refresh.
+6. Sign out. Use viewer to check the same event. The decision is visible and read-only.
+7. Sign out. Use admin and open Access & audit to inspect changes or manage roles.
+8. Stop with Ctrl+C. Double-click the launcher again for the next session.
+
+Do not double-click the HTML files. The signed-in dashboard needs the running server.
+Forgot your passwords? Stop the server. Open Command Prompt in the extracted project folder and run
+.venv\Scripts\python.exe server.py --reset
+This replaces all three passwords, restores original roles, enables accounts and signs everyone out. Reviews and audit history stay.
+
+Local demo only. Never upload private/ or screenshots of passwords. See README.md for other systems and tests.

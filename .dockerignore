@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.txt
+!server.py
+!stream.py
+!accounts.py
+!login.html
+!dashboard.html
+!model.json
+!data/
+data/*
+!data/review.db

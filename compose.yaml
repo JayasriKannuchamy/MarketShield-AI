@@ -1,0 +1,18 @@
+services:
+  marketshield:
+    build: .
+    image: marketshield:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    volumes:
+      - state:/app/private
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    init: true
+volumes:
+  state:

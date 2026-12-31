@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MarketShield AI • Review desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#152740;font:14px/1.5 system-ui,sans-serif}header{background:#102239;color:white}main,.wrap{max-width:1230px;margin:auto;padding:0 4%}.row,.wrap,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.wrap{min-height:74px}.brand{font-size:20px;font-weight:750;letter-spacing:-.6px;gap:8px}.brand b{color:#65e2c6}nav{gap:4px}button,input,select,.btn{font:inherit;border:1px solid #d9e1eb;background:white;color:inherit;border-radius:8px;padding:9px 13px}button,.btn{font-weight:600;cursor:pointer}button:hover,.btn:hover{background:#e4f6f2;color:#056855}nav button{border:none;background:none;color:#bfccdc}nav .active,nav button:hover{background:#233d56;color:white}.tag,.pill{border-radius:6px;padding:5px 9px;font-size:12px;font-weight:650;background:#def6ee;color:#08705d;white-space:nowrap}.tag{color:#81e6d1;background:#1c4149}.primary{background:#08796c;color:white;border:0}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.35px}p,small,footer{color:#607189}main{padding-top:29px;padding-bottom:36px}.grid,.split{display:grid;gap:16px;margin:20px 0;grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.75fr 1fr}.card,dialog{background:white;border:1px solid #dde5ef;border-radius:14px;padding:20px;box-shadow:0 2px 4px #16355904;min-width:0}.number{font-size:30px;font-weight:700;letter-spacing:-1px;margin:4px 0}.red{color:#bc3949}.amber{color:#a65a08}.green{color:#007967}.muted{color:#62748b;font-size:13px;font-weight:550}.track{height:8px;background:#edf2f7;border-radius:6px;overflow:hidden;margin:7px 0 15px}.track div{height:100%;border-radius:6px}.plot{display:block;width:100%;height:auto;margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;margin:16px 0}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e8edf4}th{background:#f6f8fb;font-size:12px;color:#607189}tbody tr:hover{background:#f6fcfb}.link{border:none;color:#05786c;background:none;padding:3px}.high{background:#ffebed;color:#ac3242}.mid{background:#fff2dc;color:#965408}.low{background:#eaf0f7;color:#465f7e}footer{margin-top:20px;font-size:12px}dialog{width:min(490px,94vw);max-height:90vh;color:inherit}dialog::backdrop{background:#0c1c35a8}label{display:block;margin:15px 0}input[type=number],input[type=range]{display:block;width:100%;margin:6px 0}input{accent-color:#08796c}hr{border:none;border-top:1px solid #dde5ef;margin:18px 0}.line{padding:8px 0}.big{font-size:44px;font-weight:750}button:disabled{opacity:.45;cursor:default}.box{padding:13px;background:#f3f7fa;border-radius:9px;margin:12px 0}
+@media(max-width:780px){.grid{grid-template-columns:1fr 1fr;gap:10px}.split{grid-template-columns:1fr}.wrap{padding-block:14px}nav{order:3;width:100%}nav button{font-size:13px;padding:8px}.card{padding:14px}h1{font-size:25px}.number{font-size:24px}.tag{font-size:10px}input,select{max-width:100%}.plot{min-width:425px}}
+.radar{background:#10263e;color:white;border-radius:14px;padding:20px}.radar small{color:#c1d0df}
+#bars{display:flex;align-items:end;gap:1%;height:108px;margin:16px 0 8px;background:repeating-linear-gradient(to top,#afdae123 0 1px,transparent 1px 25%);border-bottom:1px solid #63919b}
+#bars i{width:2.36%;border-radius:4px 4px 0 0;min-height:3px}
+#latest{background:#e2f5f0;border-left:4px solid #118575;cursor:pointer}
+#latest.flash{background:#ffeadb;border-color:#e98235}
+#incidents,.socSplit .scroll{max-height:510px;overflow:auto}
+.socSplit{grid-template-columns:1.4fr 1fr}
+.caseCard{padding:12px;width:100%;margin:4px 0;text-align:left}
+.caseCard small{display:block;margin-top:6px;font-weight:450}
+#incident{width:min(580px,95vw);padding:24px}
+#summary{font:14px/1.65 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f6fa;padding:14px;border-radius:10px}
+textarea{width:100%;font:inherit;border:1px solid #bccbd9;padding:9px;border-radius:8px;display:block}
+#saveReport{display:inline-block;text-decoration:none;color:#007764}
+#caseMessage{color:#a23543}
+#historyRows{max-height:60vh;overflow:auto;margin:16px 0}
+@media(max-width:850px){.socSplit{grid-template-columns:1fr}}
+@media(max-width:1120px){.wrap{padding-block:12px}nav{order:3;width:100%}}
+:root{--ink:#203930;--line:#dadfd6;--pine:#173f37;--paper:#f7f7f1}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.radar{background:var(--pine)}
+.brand{font-size:19px;letter-spacing:-.6px}.brand b{font-size:12px;color:#e6bf7d}.tag{color:#f3d391;background:transparent;padding:0}
+nav button{color:#dbebe3}nav .active,nav button:hover{background:#30584d;color:white}
+input,select,button,.btn{border-radius:5px;border-color:#ced6cd;font-size:13px}
+.primary{background:#166653}.primary:hover{background:#11493e;color:white}
+:focus-visible{outline:3px solid #c48836;outline-offset:3px}
+main{padding-top:19px}h1{font:normal 39px/1.15 Georgia,serif;letter-spacing:-1.25px;margin-bottom:6px}
+h2{font-size:17px;font-weight:650}p,small,.muted,footer{color:#596960}
+.card,dialog{box-shadow:none;border-radius:9px;border-color:var(--line)}
+.grid{gap:0;border:1px solid var(--line);background:white;border-radius:9px}
+.grid .card{border:0;background:transparent;padding:16px 20px;position:relative}
+.grid .card+.card:before{content:"";position:absolute;top:20%;bottom:20%;left:0;border-left:1px solid var(--line)}
+.number{font-weight:550;font-size:28px}.grid p{font-size:12px}
+#identity{background:transparent;color:#4f625a;padding:0;font-size:13px}
+main>.row:first-child{border-bottom:1px solid var(--line);padding-bottom:12px}
+main>.row:first-child button{background:transparent;border:none;padding:4px 9px}
+.brief{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;padding:13px 16px;border-left:3px solid #b47b2e;background:#f4ebd7}
+.brief span{max-width:75%}.brief button{color:#694b1e;border-color:#cdb789;background:#fffaf1}
+th,.box,#summary{background:#f3f5ef;color:#385049}th,td{border-color:#e6e9e1}
+td:first-child button{font:600 13px ui-monospace,monospace}tbody tr:hover{background:#f2f8f3}
+#detail{width:min(550px,94vw)}.big{font-size:36px}.line{padding:5px 0}
+details{margin:13px 0}summary{cursor:pointer;color:#12604f;font-weight:600}
+#result .box,#detail .box{border-left:3px solid #37887a}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#193e35;color:white;border-radius:6px;padding:12px 20px;z-index:10;max-width:90%}#notice:empty{display:none}
+@media(min-width:1160px){
+header{position:fixed;inset:0 auto 0 0;width:215px}
+.wrap{align-items:stretch;flex-flow:column;height:100%;padding:34px 15px 24px;justify-content:flex-start}
+.brand{justify-content:center;gap:5px;margin-bottom:42px}.brand svg{width:26px}
+nav{flex-direction:column;align-items:stretch;gap:7px}nav button{text-align:left;padding:13px 12px;font-size:14px;display:flex;align-items:center;gap:12px}
+nav button[hidden]{display:none}.tag{margin:auto 12px 0;border-top:1px solid #42645c;padding-top:20px}
+main{margin-left:215px;max-width:1500px;padding-inline:3.3%}
+}
+@media(max-width:1159px){nav svg{display:none}.wrap{padding-block:12px}}
+@media(max-width:780px){h1{font-size:30px}.brief span{max-width:100%}.grid .card{padding:12px}.grid .number{font-size:21px}.grid .card:nth-child(3):before{display:none}nav{justify-content:flex-start}.grid p{font-size:11px}}
+</style>
+<header><div class="wrap"><div class="brand"><svg width="32" height="36" viewBox="0 0 32 36"><path d="M16 2L30 7V17Q29 27 16 34Q3 27 2 17V7Z" stroke="#60dec4" stroke-width="2.5" fill="none"/><path d="M5 18H11L14 12L18 23L21 17H27" stroke="#60dec4" stroke-width="2.5" fill="none"/></svg>MarketShield <b>AI</b></div><nav><button onclick="go(0)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</button><button onclick="go(1)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round"><path d="M3 7h6m4 0h8M3 17h11m4 0h3M9 4v6h4V4zM14 14v6h4v-6z"/></svg>Risk simulator</button><button onclick="go(2)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round"><path d="M4 3v18h17M9 16v-5m5 5V5m5 11V8"/></svg>Model report</button><button id="adminTab" hidden onclick="go(3)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round"><path d="M12 2l8 4v6q0 6-8 10Q4 18 4 12V6zM8 12l3 3 5-6"/></svg>Access & audit</button><button id="socTab" onclick="go(4)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>Live SOC</button></nav><span class="tag">●　Synthetic data</span></div></header>
+<main hidden><div class="row" style="margin-bottom:18px"><span class="pill" id="identity"></span><div><button onclick="location.reload()">Refresh</button> <button onclick="logout()">Sign out</button></div></div><section id="home">
+<div class="row"><div><h1>Purchase review</h1><p>21–30 November 2026 · Times shown in Japan Standard Time</p></div><button class="primary" onclick="go(1)">Try a purchase</button></div>
+<div class="brief"><span id="briefText"></span><button id="nextCase">Review next →</button></div><div class="grid" id="stats"></div>
+<div class="split"><div class="card"><div class="row"><h2>Daily alerts</h2><span class="pill" id="cut"></span></div><div class="scroll" id="chart"></div></div>
+<div class="card"><h2>Risk distribution</h2><p>These bands stay fixed when you move the alert threshold.</p><div id="bands" style="margin-top:18px"></div></div></div>
+<div class="card"><div class="row"><h2>Review queue</h2><button onclick="download()">↓ Export filtered CSV</button></div>
+<div class="row" style="margin-top:14px;justify-content:start"><input type="search" id="search" placeholder="Event or account ID" aria-label="Search ID"><select id="filter" aria-label="Filter"><option>Alerts</option><option>All events</option><option>Open alerts</option><option>Reviewed events</option><option>False positives</option><option>Missed fraud</option></select><select id="sort" aria-label="Sort"><option>Highest risk</option><option>Most recent</option></select></div>
+<div class="scroll"><table><thead><tr><th>Event ↗</th><th>Nov · JST</th><th>Account</th><th>Amount</th><th>Top signal</th><th>Risk / 100</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><p id="count"></p><div><button id="prev" onclick="page--;queue()">Previous</button> <button id="next" onclick="page++;queue()">Next</button></div></div></div></section>
+<section id="sim" hidden><h1>Risk simulator</h1><p>Start with a familiar purchase, then change one detail at a time. Your changes won’t affect the review queue.</p>
+<div class="split"><form class="card" id="form" onsubmit="return false"><div class="row"><h2>Transaction details</h2><div><button type="button" onclick="preset(false)">Routine</button> <button type="button" onclick="preset(true)">Unusual</button></div></div>
+<label>Purchase amount (¥)<input id="amount" type="number" required min="1" max="10000000"></label><label>Typical purchase (¥)<input id="usual" type="number" required min="1" max="10000000"></label><label>Failed sign-ins in the last hour<input id="fails" type="number" required min="0" max="6"></label>
+<label><input type="checkbox" id="device"> Unfamiliar device</label><label><input type="checkbox" id="region"> New region</label><label><input type="checkbox" id="reset"> Password reset within 24 hours</label></form><div class="card" id="result" aria-live="polite"></div></div></section>
+<section id="report" hidden><h1>Model report</h1><p>We trained logistic regression on the first 4,000 purchases and tested it on the next 2,000.</p>
+<div class="split"><div class="card"><h2>Alert threshold <span id="limit" class="green"></span></h2><label><span id="trade"></span><input type="range" min="1" max="99" value="50" id="threshold"></label><div class="row"><button onclick="setCut(50)">Restore 50</button><button class="primary" onclick="go(0)">View queue →</button></div></div><div class="card"><h2>Evaluation design</h2><p>November 1–20 for fitting, November 21–30 for testing. Labels are synthetic. Adjusting the threshold here is exploratory. Use a fresh holdout before drawing conclusions.</p></div></div>
+<div class="grid" id="metrics"></div><div class="card"><h2>Confusion matrix</h2><div id="matrix"></div><p>Click a mistake count to inspect those transactions. Analyst decisions never change the original labels.</p></div></section>
+<section hidden id="admin"><h1>Access & audit</h1><p>Saving access signs that account out. The administrator account is fixed.</p>
+<div class="card" style="margin:20px 0" id="people"></div><div class="card"><div class="row"><h2>Recent activity · UTC</h2><button onclick="loadAdmin()">Refresh history</button></div><div class="scroll"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Target</th></tr></thead><tbody id="logs"></tbody></table></div></div></section><section id="soc" hidden>
+<div class="row"><div><h1>Security operations</h1><p>Simulated replay · UTC · Shared across signed-in users</p></div>
+<div class="row"><span id="connection" class="pill">Connecting…</span><div id="operator" hidden><select id="pace" aria-label="Seconds per transaction"><option value="1">1 sec</option><option selected value="2">2 sec</option><option value="5">5 sec</option></select> <button id="play" class="primary" disabled onclick="controlReplay()">Start replay</button></div></div></div>
+<div class="grid" id="liveStats"></div>
+<div class="radar">
+<div class="row"><b>Risk per purchase</b><small id="progress"></small></div>
+<div id="bars" aria-label="Most recent 30 risk scores"></div>
+<div class="row"><small>Oldest → newest</small><small>Routine &lt;50　 ·　 Elevated ≥50　 ·　 High ≥80</small></div>
+</div>
+<div class="box" role="status" id="latest">The first purchase scoring 50 or more will appear here.</div>
+<div class="split socSplit">
+<div class="card"><div class="row"><h2>Transaction stream</h2><small>Latest 30</small></div><div class="scroll"><table><thead><tr><th>Time</th><th>Event</th><th>Account</th><th>Amount</th><th>Risk</th></tr></thead><tbody id="liveRows"></tbody></table></div></div>
+<div class="card"><div class="row"><h2>Incident queue</h2><button onclick="archive(0)">All reports ↗</button></div>
+<label>Filter <select id="statusPick" onchange="renderAlerts()"><option>Active</option><option>Open</option><option>Acknowledged</option><option>Escalated</option><option>Resolved</option></select></label>
+<div id="incidents"></div><small>Up to 100 cases, active first. All reports includes older incidents.</small></div>
+</div>
+</section>
+<dialog id="incident"><div class="row"><h2 id="incTitle"></h2><button onclick="$('incident').close()">Close</button></div><pre id="summary"></pre>
+<div id="workflow" hidden><label>Analyst note · Required to resolve<textarea id="note" maxlength="240" rows="2" placeholder="Record your reasoning. Use fictional details only."></textarea></label><div id="actions" class="row"></div></div>
+<hr><a id="saveReport" class="btn" download>↓ Download report</a><p id="caseMessage" role="status"></p></dialog>
+<dialog id="archive"><div class="row"><h2>Incident archive</h2><button onclick="$('archive').close()">Close</button></div><div id="historyRows"></div><div class="row"><button id="backPage">Previous</button><button id="morePage">Next</button></div></dialog>
+<div id="notice" role="status"></div><footer>MarketShield AI　/　Jayasri · All purchases are simulated. Reviews never affect real accounts.</footer></main>
+<dialog id="detail"></dialog>
+<script>
+let M,data,me,versions={}
+const $=id=>document.getElementById(id)
+const money=n=>'¥'+n.toLocaleString('en-US'), pct=n=>Number.isFinite(n)?(100*n).toFixed(1)+'%':'—'
+const names=['Purchase size','New device','New region','Recent reset','Failed sign-ins']
+function terms(r){return [Math.log(r.jpy/r.usual),r.device,r.region,r.reset,r.failures].map((x,i)=>x*M.weights[i])}
+function score(r){return 100/(1+Math.exp(-terms(r).reduce((a,b)=>a+b,M.bias)))}
+
+let cutoff=50,page=0,filtered=[],reviews={}
+const choices=['Open','Escalated','Cleared']
+
+const state=r=>choices.includes(reviews[r.event])?reviews[r.event]:'Open'
+const alerting=r=>r.score>=cutoff
+const tile=(title,n,sub,color='')=>'<div class="card"><div class="muted">'+title+'</div><div class="number '+color+'">'+n+'</div><p>'+sub+'</p></div>'
+function go(i){if(i===4)connect();else disconnect();if(i===3){if(me.role!=='admin')return;loadAdmin()}['home','sim','report','admin','soc'].forEach((id,j)=>$(id).hidden=i!==j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',j===i));window.scrollTo(0,0)}
+function refresh(){
+ const alerts=data.filter(alerting),tp=alerts.filter(r=>r.fraud).length,fp=alerts.length-tp,fn=data.filter(r=>!alerting(r)&&r.fraud).length,tn=data.length-tp-fp-fn
+ const pending=alerts.filter(r=>state(r)==='Open').sort((a,b)=>b.score-a.score)
+ const urgent=pending.filter(r=>r.score>=80).length
+ $('briefText').textContent=pending.length?pending.length+' open '+(pending.length===1?'alert':'alerts')+'. '+(urgent?urgent+' scored at least 80. ':'')+'The highest score is '+pending[0].score.toFixed(1)+' for '+pending[0].event+'.':'You’re caught up at this threshold. Reviewed purchases are still available in the queue.'
+ $('nextCase').hidden=!pending.length
+ $('nextCase').onclick=()=>openCase(pending[0].event)
+ $('stats').innerHTML=tile('Transactions','2,000','200 purchases each day')+tile('Flagged for review',alerts.length,pct(alerts.length/data.length)+' of purchases','red')+tile('Open alerts',alerts.filter(r=>state(r)==='Open').length,'Awaiting a decision','amber')+tile('Flagged purchases (¥)',money(alerts.reduce((s,r)=>s+r.jpy,0)),'Total flagged, including cleared cases','green')
+ $('cut').textContent='Risk ≥ '+cutoff
+ let days=Array.from({length:10},(_,i)=>alerts.filter(r=>+r.time.slice(8,10)===21+i).length),max=Math.ceil(Math.max(1,...days)/4)*4
+ let pts=days.map((n,i)=>[36+i*63,155-137*n/max])
+ $('chart').innerHTML='<svg class="plot" role="img" aria-label="Daily alert counts '+days.join(', ')+'" viewBox="0 0 633 190" font-size="12" fill="#60718a"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#12af94" stop-opacity=".32"/><stop offset="1" stop-color="#12af94" stop-opacity=".02"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>'<path stroke="#e5ebf1" d="M31 '+(155-i*34.25)+'h585"/><text x="0" y="'+(159-i*34.25)+'">'+i*max/4+'</text>').join('')+'<polygon points="36,155 '+pts.join(' ')+' 603,155" fill="url(#shade)"/><polyline points="'+pts.join(' ')+'" stroke="#078674" stroke-width="3" fill="none"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="#078674" stroke-width="2"/><text x="'+x+'" y="'+(y-9)+'" text-anchor="middle" fill="#086457">'+days[i]+'</text><text x="'+x+'" y="180" text-anchor="middle">'+(i+21)+' Nov</text>').join('')+'</svg>'
+ $('bands').innerHTML=[['High · 80–100',80,101,'#e15a69'],['Elevated · 30–<80',30,80,'#efa938'],['Low · 0–<30',0,30,'#129580']].map(([l,a,b,c])=>{let n=data.filter(r=>r.score>=a&&r.score<b).length;return '<div class="row">'+l+'<b>'+n+' · '+pct(n/2000)+'</b></div><div class="track"><div style="background:'+c+';width:'+n/20+'%"></div></div>'}).join('')
+ $('limit').textContent=cutoff+'/100'
+ const change=alerts.length-115
+ $('trade').textContent='At this setting, '+alerts.length+' purchases need review. The model catches '+tp+' of 154 fraud cases and misses '+fn+'. '+(change?Math.abs(change)+(change>0?' more':' fewer')+' reviews than at 50.':'This is the default threshold.')
+ $('metrics').innerHTML=tile('Precision',pct(tp/(tp+fp)),'Fraud among alerts')+tile('Recall',pct(tp/(tp+fn)),'Fraud caught')+tile('F1',pct(2*tp/(2*tp+fp+fn)),'Precision / recall balance')+tile('False positive rate',pct(fp/(fp+tn)),'Benign events flagged')
+ $('matrix').innerHTML='<table><tr><th>Actual class</th><th>Alert</th><th>No alert</th></tr><tr><td>Fraud</td><td>'+tp+'</td><td><button class="link" onclick="inspect(5)">'+fn+' missed ↗</button></td></tr><tr><td>Benign</td><td><button class="link" onclick="inspect(4)">'+fp+' false alerts ↗</button></td><td>'+tn+'</td></tr></table>'
+ queue();simulate()
+}
+function inspect(i){$('filter').selectedIndex=i;$('search').value='';page=0;queue();go(0);$('search').scrollIntoView({block:'center'})}
+function queue(){
+ const q=$('search').value.trim().toUpperCase(),i=$('filter').selectedIndex
+ filtered=data.filter(r=>(r.event.includes(q)||r.account.includes(q))&&[alerting(r),true,alerting(r)&&state(r)==='Open',state(r)!=='Open',alerting(r)&&!r.fraud,!alerting(r)&&r.fraud][i])
+ filtered.sort((a,b)=>$('sort').selectedIndex?b.time.localeCompare(a.time):b.score-a.score)
+ page=Math.max(0,Math.min(page,Math.ceil(filtered.length/10)-1))
+ $('rows').innerHTML=filtered.slice(page*10,page*10+10).map(r=>{
+ const t=terms(r),top=Math.max(...t)
+ return '<tr><td><button class="link" onclick="openCase(\''+r.event+'\')">'+r.event+'</button></td><td>'+r.time.slice(8)+'</td><td>'+r.account+'</td><td>'+money(r.jpy)+'</td><td>'+(top>0?names[t.indexOf(top)]:'Baseline')+'</td><td><span class="pill '+(r.score>=80?'high':r.score>=30?'mid':'low')+'">'+r.score.toFixed(2)+'</span></td><td>'+state(r)+'</td></tr>'
+ }).join('')||'<tr><td colspan="7">No matches. Try All events or clear your search.</td></tr>'
+ $('count').textContent=filtered.length?(page*10+1)+'–'+Math.min(filtered.length,page*10+10)+' of '+filtered.length:'0 events'
+ $('prev').disabled=!page;$('next').disabled=(page+1)*10>=filtered.length
+}
+function contextFor(r){
+ const clues=[]
+ if(r.device)clues.push('an unfamiliar device')
+ if(r.region)clues.push('a new region')
+ if(r.reset)clues.push('a password reset in the past day')
+ if(r.failures)clues.push(r.failures+' failed sign-in'+(r.failures===1?'':'s')+' in the last hour')
+ const comparison=r.jpy===r.usual?'This matches the usual purchase amount.':r.jpy>=2*r.usual?'This purchase is '+(r.jpy/r.usual).toFixed(1)+' times the usual amount.':'This purchase is '+money(Math.abs(r.jpy-r.usual))+(r.jpy>r.usual?' above':' below')+' the usual amount.'
+ return comparison+' '+(clues.length?'Other signals include '+new Intl.ListFormat('en').format(clues)+'.':'No device, location or sign-in changes were flagged.')+' '+(alerting(r)?'Check the account history before escalating. A high score alone doesn’t establish fraud.':'The score falls below the current cutoff.')
+}
+function explanation(r){
+ const values=[(r.jpy/r.usual).toFixed(2)+'× usual',r.device?'Yes':'No',r.region?'Yes':'No',r.reset?'Yes':'No',r.failures]
+ return '<div class="big '+(alerting(r)?'red':'green')+'">'+score(r).toFixed(2)+'<small style="font-size:15px"> / 100</small></div><b>'+(alerting(r)?'Review recommended':'Below alert threshold')+'</b><p>Alert threshold ≥ '+cutoff+' · Before rounding</p><div class="box">'+contextFor(r)+'</div><details><summary>How the model calculated this score</summary>'+terms(r).map((v,i)=>'<div class="row line"><span>'+names[i]+' · '+values[i]+'</span><b>'+(v>0?'+':'')+v.toFixed(2)+'</b></div>').join('')+'<div class="box">Numbers show contributions to log-odds. Add them to the baseline ('+M.bias.toFixed(2)+') and apply the logistic function to get the risk estimate. </div></details>'
+}
+function openCase(id){
+ let r=data.find(x=>x.event===id)
+ $('detail').innerHTML='<div class="row"><h2>'+id+' · '+r.account+'</h2><button onclick="$(\'detail\').close()">Close</button></div><p>'+r.time+' JST · '+money(r.jpy)+' · Typical '+money(r.usual)+'</p>'+explanation(r)+'<details><summary>Reveal synthetic label</summary>'+(r.fraud?'Fraud':'Benign')+'</details><hr><div class="row">'+choices.map((s,i)=>'<button class="'+(s===state(r)?'primary':'')+'" onclick="decide(\''+id+'\','+i+')">'+s+'</button>').join('')+'</div><small>Review decisions are shared through the local server.</small>'
+ if(me.role==='viewer') $('detail').querySelector('details + hr + div').replaceWith('Read-only access')
+ $('detail').showModal()
+}
+async function api(url,method='GET',body){
+ const res=await fetch('/api/'+url,{method,headers:{'Content-Type':'application/json','X-MarketShield':'1'},body:JSON.stringify(body)})
+ if(res.status===401){location.replace('/');throw Error('Session expired')}
+ const json=await res.json()
+ if(!res.ok)throw Error(json.detail)
+ return json
+}
+async function logout(){disconnect();try{await api('logout','POST');location.replace('/')}catch(e){alert(e.message)}}
+async function decide(id,i){
+ try{
+ const out=await api('reviews/'+id,'PUT',{state:choices[i],version:versions[id]||0})
+ reviews[id]=choices[i];versions[id]=out.version;$('detail').close();refresh()
+ $('notice').textContent=id+' · '+choices[i]+'. You can change this decision from the review queue.'
+ clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>$('notice').textContent='',4200)
+ }catch(e){alert(e.message)}
+}
+async function loadAdmin(){
+ try{
+ const a=await api('admin')
+ $('people').replaceChildren()
+ for(const u of a.users){
+ const row=document.createElement('div');row.className='row line'
+ const title=document.createElement('b');title.textContent=u.name;row.append(title)
+ if(u.name==='admin')row.append('Administrator · Active')
+ else{
+ const role=document.createElement('select');role.setAttribute('aria-label',u.name+' role')
+ for(const r of ['analyst','viewer'])role.add(new Option(r,r))
+ role.value=u.role
+ const label=document.createElement('label'),active=document.createElement('input')
+ active.type='checkbox';active.checked=!!u.active;label.append(active,' Active')
+ const save=document.createElement('button');save.textContent='Save access'
+ save.onclick=async()=>{try{await api('users/'+u.name,'PUT',{role:role.value,active:active.checked});await loadAdmin()}catch(e){alert(e.message)}}
+ row.append(role,label,save)
+ }
+ $('people').append(row)
+ }
+ $('logs').replaceChildren()
+ for(const h of a.history){
+ const tr=$('logs').insertRow()
+ for(const v of [h.at,h.actor,h.action,h.target])tr.insertCell().textContent=v
+ }
+ }catch(e){alert(e.message)}
+}
+async function init(){
+ try{
+ const d=await api('dashboard')
+ me=d.me;M=d.model;data=d.events
+ for(const r of data)r.score*=100
+ for(const r of d.reviews){reviews[r.event]=r.state;versions[r.event]=r.version}
+ $('identity').textContent=me.name===me.role?me.role[0].toUpperCase()+me.role.slice(1)+' workspace':me.name+' · '+me.role
+ $('adminTab').hidden=me.role!=='admin'
+ document.querySelector('main').hidden=false
+ preset(true);refresh();go(0)
+ }catch(e){document.body.textContent='Unable to load dashboard. '+e.message}
+}
+function preset(risky){$('amount').value=risky?62000:9500;$('usual').value=10000;$('fails').value=risky?3:0;for(const id of ['device','region','reset'])$(id).checked=risky;simulate()}
+function simulate(){
+ const r={jpy:+$('amount').value,usual:+$('usual').value,failures:+$('fails').value,device:+$('device').checked,region:+$('region').checked,reset:+$('reset').checked}
+ r.score=score(r)
+ $('result').innerHTML=$('form').checkValidity()?explanation(r):'Enter whole yen amounts from 1 to 10,000,000 and 0–6 failed sign-ins.'
+}
+function setCut(n){cutoff=+n;$('threshold').value=n;page=0;refresh()}
+function download(){
+ const csv=['event,time_jst,account,jpy,risk_100,threshold,review,label',...filtered.map(r=>[r.event,r.time,r.account,r.jpy,r.score,cutoff,state(r),r.fraud].join(','))].join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='marketshield-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('threshold').oninput=e=>setCut(e.target.value)
+$('form').oninput=simulate
+for(const id of ['search','filter','sort'])$(id).oninput=()=>{page=0;queue()}
+let source,snapshot,lastAlert=0
+function connect(){
+ if(source)return
+ source=new EventSource('/api/soc/live')
+ source.addEventListener('expired',()=>{source.close();location.replace('/')})
+ source.onerror=async()=>{
+  $('connection').textContent='Reconnecting…'
+  $('play').disabled=true
+  try{await api('soc')}catch{}
+ }
+ source.onopen=()=>{if(snapshot)paint(snapshot)}
+ source.onmessage=e=>paint(JSON.parse(e.data))
+}
+function disconnect(){
+ if(source)source.close()
+ source=null
+ $('connection').textContent='Connecting…'
+ $('play').disabled=true
+}
+function paint(x){
+ snapshot=x
+ const running=x.remaining>0,c=x.counts,total=Object.values(c).reduce((a,b)=>a+b,0)
+ $('connection').textContent=running?'● Streaming':'● Ready'
+ $('operator').hidden=me.role==='viewer'
+ $('play').textContent=running?'Stop replay':'Start replay'
+ $('play').disabled=false
+ $('pace').disabled=running
+ if(running)$('pace').value=x.pace
+ $('progress').textContent=running?x.remaining+' left · '+x.pace+'s interval':'Stopped · 100 events per start'
+ $('liveStats').innerHTML=tile('Transactions',x.total,'All replay runs')+tile('Alerts',total,'Risk ≥ 50','red')+tile('Active cases',total-(c.Resolved||0),(c.Open||0)+' unacknowledged','amber')+tile('Escalated',c.Escalated||0,(c.Resolved||0)+' resolved','green')
+ $('bars').innerHTML=x.rows.slice().reverse().map(r=>'<i title="TX-'+r.id+' · '+r.score.toFixed(2)+'" style="height:'+r.score+'%;background:'+(r.score>=80?'#ff7882':r.score>=50?'#ffd074':'#4ed2bc')+'"></i>').join('')
+ $('liveRows').innerHTML=x.rows.map(r=>'<tr><td>'+r.at.slice(11)+'</td><td>TX-'+r.id+'</td><td>'+r.account+'</td><td>'+money(r.jpy)+'</td><td><span class="pill '+(r.score>=80?'high':r.score>=50?'mid':'')+'">'+r.score.toFixed(1)+'</span></td></tr>').join('')||'<tr><td colspan="5">An analyst or admin can start a replay.</td></tr>'
+ const newest=x.alerts.reduce((a,b)=>!a||a.id<b.id?b:a,null)
+ if(newest&&newest.id>lastAlert){
+  lastAlert=newest.id
+  const box=$('latest')
+  box.textContent='Latest queue alert · INC-'+newest.id+' · '+newest.severity+' risk · '+newest.score.toFixed(2)+' / 100 · '+newest.at+' UTC　↗'
+  box.onclick=()=>openIncident(newest.id)
+  box.tabIndex=0
+  box.onkeydown=e=>{if(e.key==='Enter')box.click()}
+  box.classList.add('flash');setTimeout(()=>box.classList.remove('flash'),1800)
+ }
+ renderAlerts()
+}
+function renderAlerts(){
+ if(!snapshot)return
+ const state=$('statusPick').value
+ $('incidents').innerHTML=snapshot.alerts.filter(r=>state==='Active'?r.state!=='Resolved':r.state===state).map(r=>'<button class="caseCard" onclick="openIncident('+r.id+')"><span class="row">INC-'+r.id+' · '+r.state+'<span class="pill '+(r.score>=80?'high':'mid')+'">'+r.severity+' · '+r.score.toFixed(1)+'</span></span><small>'+r.at+' · '+r.account+' · '+money(r.jpy)+'</small></button>').join('')||'<p>No incidents match this filter. Try Active or open All reports.</p>'
+}
+async function controlReplay(){
+ $('play').disabled=true
+ try{
+ await api('soc/control','POST',{action:snapshot.remaining?'Pause':'Start',pace:+$('pace').value})
+ paint(await api('soc'))
+ }catch(e){alert(e.message)}finally{$('play').disabled=false}
+}
+async function openIncident(id){
+ try{
+ const r=await api('incidents/'+id)
+ $('incTitle').textContent='INC-'+id+' · '+r.state
+ $('summary').textContent=r.report
+ $('saveReport').href='/api/incidents/'+id+'?download=true'
+ $('workflow').hidden=me.role==='viewer'
+ $('note').value=''
+ $('caseMessage').textContent=''
+ $('actions').replaceChildren()
+ for(const state of r.options){
+ const b=document.createElement('button')
+ b.textContent=({Open:'Reopen',Resolved:'Resolve',Escalated:'Escalate',Acknowledged:'Acknowledge'})[state]
+ b.onclick=async()=>{
+ b.disabled=true
+ try{
+ await api('incidents/'+id,'PUT',{state,version:r.version,note:$('note').value})
+ await openIncident(id)
+ paint(await api('soc'))
+ }catch(e){$('caseMessage').textContent=e.message;b.disabled=false}
+ }
+ $('actions').append(b)
+ }
+ if(!$('incident').open)$('incident').showModal()
+ }catch(e){alert(e.message)}
+}
+async function archive(n){
+ try{
+ const rows=await api('incidents?offset='+n)
+ $('historyRows').innerHTML=rows.slice(0,50).map(r=>'<button class="caseCard" onclick="$(\'archive\').close();openIncident('+r.id+')">INC-'+r.id+' · '+r.state+' · '+r.risk.toFixed(2)+'</button>').join('')||'No reports yet.'
+ $('historyRows').scrollTop=0
+ $('backPage').disabled=n===0;$('backPage').onclick=()=>archive(n-50)
+ $('morePage').disabled=rows.length<=50;$('morePage').onclick=()=>archive(n+50)
+ if(!$('archive').open)$('archive').showModal()
+ }catch(e){alert(e.message)}
+}
+window.addEventListener('pagehide',disconnect)
+init()
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+</script></html>
