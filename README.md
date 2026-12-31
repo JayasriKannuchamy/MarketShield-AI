@@ -1,7 +1,7 @@
 # MarketShield AI
 **Marketplace fraud review and incident response · Jayasri**
 
-[Try the live demo](https://marketshield-ai-jayasri.varshasrao06.chatgpt.site) · [Watch the one-minute walkthrough](docs/MarketShield_Demo.mp4) · [Verification record](VERIFICATION.md) · [Setup](START_HERE.txt)
+[Try the live demo](https://jayasrikannuchamy.github.io/MarketShield-AI/) · [Watch the one-minute walkthrough](docs/MarketShield_Demo.mp4) · [Verification record](VERIFICATION.md) · [Setup](START_HERE.txt)
 
 How many more purchases should an analyst review to catch 21 additional fraud cases? In the synthetic test set, lowering the risk cutoff from 50 to 30 adds 29 reviews. Explore the trade-off, then follow a flagged purchase through escalation and resolution.
 
