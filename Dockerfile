@@ -1,9 +1,9 @@
-FROM python:3.12-slim-bookworm AS deps
+FROM python:3.15-slim-bookworm AS deps
 WORKDIR /build
 COPY requirements.txt .
 RUN python -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes --target=/packages -r requirements.txt
 
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/packages
 WORKDIR /app
 COPY --from=deps /packages /packages
